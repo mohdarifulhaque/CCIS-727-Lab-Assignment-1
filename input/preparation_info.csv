@@ -1,0 +1,2 @@
+original_file,original_width,original_height,crop_x,crop_y,crop_size,final_width,final_height,resize_interpolation
+image_original.jpg,5712,4284,714,0,4284,200,200,INTER_AREA

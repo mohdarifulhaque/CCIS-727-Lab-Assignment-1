@@ -1,0 +1,2 @@
+start_row,end_row,start_col,end_col,size,valid_output_rows,valid_output_cols
+142,148,184,190,7x7,143-147,185-189

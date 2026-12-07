@@ -1,0 +1,5 @@
+image,unique_values,mean_abs_error_vs_original,rmse_vs_original,mean_gradient_magnitude(sharpness),blockiness_ratio(boundary/inside)
+original_gray,246,0.0,0.0,48.181,1.0035
+nearest,231,4.103,9.5134,41.388,5969797979.798
+bilinear,228,4.1056,9.4412,33.9221,1.2882
+nearest_minus_bilinear_mean_abs,,2.5574,,,

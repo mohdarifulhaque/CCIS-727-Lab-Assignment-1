@@ -1,0 +1,3 @@
+noise,noisy_psnr_db,mean_psnr_db,gaussian_psnr_db,median_psnr_db,best_filter
+gaussian_sigma15,24.661,27.542,28.692,27.425,gaussian
+salt_pepper_6pct,17.573,24.608,24.597,28.961,median

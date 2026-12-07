@@ -1,0 +1,34 @@
+op,name,opencv_function,parameters,output_image,output_csv,output_shape,dtype,min,max,mean,mean_abs_change_vs_gray
+1,Grayscale conversion,cv2.cvtColor,code=COLOR_BGR2GRAY,output_images/01_grayscale.png,csv_full_image/image_gray_200x200.csv,200x200,uint8,0.000,250.000,113.323,
+2,"Channel separation (B, G, R)",cv2.split,"returns B, G, R planes",output_images/02_channels_tinted_BGR.png,csv_full_image/image_blue_200x200.csv;csv_full_image/image_green_200x200.csv;csv_full_image/image_red_200x200.csv,3x200x200,uint8,0.000,253.000,119.692,
+3,Merge channels (reconstruction),cv2.merge,"order [B, G, R]",output_images/03_merged_reconstruction.png,csv_full_image/op03_merged_abs_difference_200x200.csv,200x200x3,uint8,0.000,253.000,119.692,
+4,Negative,cv2.bitwise_not,I_neg = 255 - I,output_images/04_negative.png,csv_full_image/op04_negative_gray_200x200.csv,200x200,uint8,5.000,255.000,141.677,85.158
+5,Brightness +40,cv2.add,"value=40, saturating",output_images/05_brightness_plus40.png,csv_full_image/op05_brightness_gray_200x200.csv,200x200,uint8,40.000,255.000,153.127,39.805
+6,Contrast x1.25,cv2.convertScaleAbs,"alpha=1.25, beta=0",output_images/06_contrast_x1.25.png,csv_full_image/op06_contrast_gray_200x200.csv,200x200,uint8,0.000,255.000,140.876,27.553
+7,Binary threshold,cv2.threshold,"thresh=127, maxval=255, THRESH_BINARY",output_images/07_threshold.png,csv_full_image/op07_threshold_binary_200x200.csv,200x200,uint8,0.000,255.000,94.828,84.921
+8,Histogram equalization,cv2.equalizeHist,8-bit grayscale input,output_images/08_equalized.png,csv_full_image/op08_equalized_gray_200x200.csv,200x200,uint8,0.000,255.000,128.225,25.656
+9,Histograms (original vs equalized),cv2.calcHist,"channels=[0], histSize=[256], ranges=[0,256]",output_images/09_histograms.png,csv_full_image/op09_histograms_256x2.csv,256x2,float32,0.000,548.000,156.250,
+10,Centre 100x100 crop,"NumPy slicing img[50:150, 50:150]","rows 50-149, cols 50-149",output_images/10_center_crop_100x100.png,csv_full_image/op10_center_crop_gray_100x100.csv,100x100,uint8,40.000,250.000,161.154,
+11,Horizontal flip,cv2.flip,flipCode=1,output_images/11_flip_horizontal.png,csv_full_image/op11_flip_horizontal_gray_200x200.csv,200x200,uint8,0.000,250.000,113.323,28.772
+12,Vertical flip,cv2.flip,flipCode=0,output_images/12_flip_vertical.png,csv_full_image/op12_flip_vertical_gray_200x200.csv,200x200,uint8,0.000,250.000,113.323,44.769
+13,Rotate 90 degrees,cv2.rotate,ROTATE_90_CLOCKWISE,output_images/13_rotate_90_clockwise.png,csv_full_image/op13_rotate90_gray_200x200.csv,200x200,uint8,0.000,250.000,113.323,48.410
+14,Rotate 30 degrees about centre,cv2.getRotationMatrix2D + cv2.warpAffine,"center=(100,100), angle=30, scale=1, INTER_LINEAR, black border",output_images/14_rotate_30_center.png,csv_full_image/op14_rotate30_gray_200x200.csv;csv_full_image/op14_rotation_matrix_2x3.csv,200x200,uint8,0.000,237.000,102.182,41.297
+15,Resize 200 -> 100,cv2.resize,"dsize=(100,100), INTER_AREA",output_images/15_resize_100x100.png,csv_full_image/op15_resize_gray_100x100.csv,100x100,uint8,1.000,234.000,113.457,
+16a,Upscale 100 -> 200 (nearest),cv2.resize,"dsize=(200,200), INTER_NEAREST",output_images/16a_upscale_nearest_200x200.png,csv_full_image/op16a_upscale_nearest_gray_200x200.csv,200x200,uint8,1.000,234.000,113.457,4.103
+16b,Upscale 100 -> 200 (bilinear),cv2.resize,"dsize=(200,200), INTER_LINEAR",output_images/16b_upscale_bilinear_200x200.png,csv_full_image/op16b_upscale_bilinear_gray_200x200.csv,200x200,uint8,1.000,228.000,113.495,4.106
+17,Mean (box) filter 3x3,cv2.blur,"ksize=(3,3), kernel=(1/9)*ones, BORDER_REFLECT_101",output_images/17_mean_blur.png,csv_full_image/op17_mean_gray_200x200.csv,200x200,uint8,1.000,228.000,113.329,3.929
+18,Gaussian filter 3x3,cv2.GaussianBlur,"ksize=(3,3), sigmaX=0 -> (1/16)[1 2 1;2 4 2;1 2 1]",output_images/18_gaussian_blur.png,csv_full_image/op18_gaussian_gray_200x200.csv,200x200,uint8,1.000,228.000,113.355,3.085
+19,Median filter 3x3,cv2.medianBlur,ksize=3,output_images/19_median_blur.png,csv_full_image/op19_median_gray_200x200.csv,200x200,uint8,1.000,229.000,113.111,2.877
+20,Sobel horizontal (Gx),cv2.Sobel,"ddepth=CV_64F, dx=1, dy=0, ksize=3",output_images/20_sobel_x_abs.png,csv_full_image/op20_sobel_x_float_200x200.csv,200x200,float64,-628.000,744.000,1.597,
+21,Sobel vertical (Gy),cv2.Sobel,"ddepth=CV_64F, dx=0, dy=1, ksize=3",output_images/21_sobel_y_abs.png,csv_full_image/op21_sobel_y_float_200x200.csv,200x200,float64,-714.000,674.000,-1.808,
+22,Sobel gradient magnitude,cv2.magnitude,"sqrt(Gx^2 + Gy^2), float64",output_images/22_sobel_magnitude.png,csv_full_image/op22_sobel_magnitude_float_200x200.csv,200x200,float64,0.000,752.346,48.181,
+23,Laplacian,cv2.Laplacian,"ddepth=CV_64F, ksize=1 -> [0 1 0;1 -4 1;0 1 0]",output_images/23_laplacian_abs.png,csv_full_image/op23_laplacian_float_200x200.csv,200x200,float64,-449.000,375.000,0.017,
+24,Canny edges,cv2.Canny,"threshold1=50, threshold2=150, apertureSize=3, L2gradient=False",output_images/24_canny.png,csv_full_image/op24_canny_200x200.csv,200x200,uint8,0.000,255.000,22.249,
+25,Erosion,cv2.erode,"kernel = 3x3 ones, iterations=1",output_images/25_erosion.png,csv_full_image/op25_erosion_200x200.csv,200x200,uint8,0.000,255.000,80.210,14.618
+26,Dilation,cv2.dilate,"kernel = 3x3 ones, iterations=1",output_images/26_dilation.png,csv_full_image/op26_dilation_200x200.csv,200x200,uint8,0.000,255.000,113.685,18.857
+27,Opening (erode then dilate),cv2.morphologyEx,"kernel = 3x3 ones, iterations=1",output_images/27_opening.png,csv_full_image/op27_opening_200x200.csv,200x200,uint8,0.000,255.000,88.268,6.560
+28,Closing (dilate then erode),cv2.morphologyEx,"kernel = 3x3 ones, iterations=1",output_images/28_closing.png,csv_full_image/op28_closing_200x200.csv,200x200,uint8,0.000,255.000,99.463,4.635
+29,Find contours,cv2.findContours,"RETR_EXTERNAL, CHAIN_APPROX_SIMPLE on binary; 108 contours",,,1,int64,108.000,108.000,108.000,
+30,Contour mask,cv2.drawContours,"all contours, colour 255, thickness 1",output_images/30_contour_mask.png,csv_full_image/op30_contour_mask_200x200.csv,200x200,uint8,0.000,255.000,10.359,
+31,Draw contours on original,cv2.drawContours,"all = green 1px, largest = red 2px, bbox = blue, centroid = yellow",output_images/31_contours_drawn.png,,200x200x3,uint8,0.000,255.000,114.661,
+32,Largest contour measurements,"cv2.contourArea, cv2.arcLength, cv2.boundingRect, cv2.moments","area=13944.0, perimeter=1099.9, bbox=(24,46,176,124)",,csv_full_image/contour_measurements.csv;csv_full_image/op32_largest_contour_filled_mask_200x200.csv,200x200,uint8,0.000,255.000,92.004,

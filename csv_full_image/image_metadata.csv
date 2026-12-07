@@ -1,0 +1,6 @@
+matrix,shape,width,height,channels,dtype,channel_order,min,max,mean,std
+color_image_BGR,"(200, 200, 3)",200,200,3,uint8,"B,G,R",0,253,119.6916,58.8678
+grayscale,"(200, 200)",200,200,1,uint8,single (luma),0,250,113.3228,50.5691
+blue_channel,"(200, 200)",200,200,1,uint8,index 0 of BGR,0,253,147.9462,64.8387
+green_channel,"(200, 200)",200,200,1,uint8,index 1 of BGR,0,251,115.7178,52.196
+red_channel,"(200, 200)",200,200,1,uint8,index 2 of BGR,0,253,95.411,45.4326

@@ -1,0 +1,15 @@
+op,operation,shape,max_abs_difference,mean_abs_difference,exact_matches,total_cells,exact_match_percent,allowed_max,status,difference_csv
+op01,grayscale,6x1,0.0,0.0,6,6,100.0,1.0,PASS,csv_manual_calculations/op01_grayscale_difference.csv
+op02,negative,7x7,0.0,0.0,49,49,100.0,0.0,PASS,csv_manual_calculations/op02_negative_difference.csv
+op03,brightness,7x7,0.0,0.0,49,49,100.0,0.0,PASS,csv_manual_calculations/op03_brightness_difference.csv
+op04,contrast,7x7,0.0,0.0,49,49,100.0,1.0,PASS,csv_manual_calculations/op04_contrast_difference.csv
+op05,threshold,7x7,0.0,0.0,49,49,100.0,0.0,PASS,csv_manual_calculations/op05_threshold_difference.csv
+op06,hflip,7x7,0.0,0.0,49,49,100.0,0.0,PASS,csv_manual_calculations/op06_hflip_difference.csv
+op07,mean,5x5,0.0,0.0,25,25,100.0,1.0,PASS,csv_manual_calculations/op07_mean_difference.csv
+op08,gaussian,5x5,0.0,0.0,25,25,100.0,1.0,PASS,csv_manual_calculations/op08_gaussian_difference.csv
+op09,median,5x5,0.0,0.0,25,25,100.0,0.0,PASS,csv_manual_calculations/op09_median_difference.csv
+op10,sobel_gx,5x5,0.0,0.0,25,25,100.0,0.0,PASS,csv_manual_calculations/op10_sobel_gx_difference.csv
+op11,sobel_gy,5x5,0.0,0.0,25,25,100.0,0.0,PASS,csv_manual_calculations/op11_sobel_gy_difference.csv
+op12,sobel_magnitude,5x5,0.0,0.0,25,25,100.0,1.0,PASS,csv_manual_calculations/op12_sobel_magnitude_difference.csv
+op13,erosion,5x5,0.0,0.0,25,25,100.0,0.0,PASS,csv_manual_calculations/op13_erosion_difference.csv
+op14,dilation,5x5,0.0,0.0,25,25,100.0,0.0,PASS,csv_manual_calculations/op14_dilation_difference.csv
