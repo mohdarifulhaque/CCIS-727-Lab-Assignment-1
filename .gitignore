@@ -1,0 +1,14 @@
+# Python / OS
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+
+# Privacy: the untouched camera file (EXIF/GPS) is never published
+input/raw/
+*.heic
+*.HEIC
+
+# Course handout (not part of the submission)
+instructions.rtf
